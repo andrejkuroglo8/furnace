@@ -393,6 +393,7 @@ enum FurnaceGUIColors {
   GUI_COLOR_INSTR_UPD1771C,
   GUI_COLOR_INSTR_SID3,
   GUI_COLOR_INSTR_KLATTSCH,
+  GUI_COLOR_INSTR_TIMER,
   GUI_COLOR_INSTR_UNKNOWN,
 
   GUI_COLOR_CHANNEL_BG,
@@ -1886,6 +1887,12 @@ class FurnaceGUI {
   String* editString;
   SDL_Event userEvent;
 
+  DivSystem pendingSysChange;
+  int pendingSysChangeIndex;
+
+  bool displaySoftPCMSel;
+  int pendingSoftPCMSelIndex;
+
   String pendingRawSample;
   int pendingRawSampleDepth, pendingRawSampleChannels, pendingRawSampleRate;
   bool pendingRawSampleUnsigned, pendingRawSampleBigEndian, pendingRawSampleSwapNibbles, pendingRawSampleReplace;
@@ -3289,6 +3296,7 @@ class FurnaceGUI {
   void insEditSCV(DivInstrument* ins);
   void insEditSID3(DivInstrument* ins);
   void insEditKlattsch(DivInstrument* ins);
+  void insEditTimer(DivInstrument* ins);
 
   // orders
   void drawOrderButtons();
