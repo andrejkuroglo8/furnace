@@ -18,8 +18,9 @@
  */
 
 // for suck's fake Clang extension!
-#include <imgui.h>
 #define _USE_MATH_DEFINES
+#include <math.h>
+#include <imgui.h>
 #include "gui.h"
 #include "../ta-log.h"
 #include "imgui_internal.h"
@@ -2695,7 +2696,7 @@ void FurnaceGUI::updateKeyHitPre() {
     } else if (settings.channelFeedbackStyle==4 && e->isRunning()) {
       float amount=powf(chanOscVol[i],settings.channelFeedbackGamma);
       if (e->getChannelFlags(i)&DIV_CHFLAG_AUXILIARY) amount=0;
-      if (isnan(amount)) amount=0; // how is it nan tho??
+      if (std::isnan(amount)) amount=0; // how is it nan tho??
       if (e->getChanState(i)->keyOff) amount=0.0f;
       keyHit[i]=amount*0.2f;
       if (!muted && e->getChanState(i)->keyOn) {
