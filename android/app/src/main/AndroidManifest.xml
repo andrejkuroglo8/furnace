@@ -34,9 +34,7 @@
     <!-- <uses-feature
         android:name="android.hardware.microphone"
         android:required="false" /> -->
-    <!-- Allow downloading to the external storage on Android 11 and higher -->
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    
     <!-- Allow downloading to the external storage on Android 5.1 and older -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 
